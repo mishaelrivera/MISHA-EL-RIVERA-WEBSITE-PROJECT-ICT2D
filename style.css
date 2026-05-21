@@ -1,0 +1,404 @@
+/* =========================
+   VIDEO BACKGROUND
+========================= */
+.background-video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* DARK OVERLAY */
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.45);
+    z-index:-1;
+}
+
+/* =========================
+   RESET
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    transition:0.4s;
+    overflow-x:hidden;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark{
+    background:#0f172a;
+    color:white;
+}
+
+/* =========================
+   LIGHT MODE
+========================= */
+body.light{
+    background:#f8fafc;
+    color:#111827;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:260px;
+    height:100%;
+    padding:30px;
+    z-index:1000;
+    backdrop-filter:blur(8px);
+}
+
+body.dark .sidebar{
+    background:rgba(15,23,42,0.8);
+}
+
+body.light .sidebar{
+    background:rgba(255,255,255,0.85);
+    box-shadow:0 0 20px rgba(0,0,0,0.08);
+}
+
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #ed8eb2;
+}
+
+.profile h2{
+    margin-top:15px;
+}
+
+.profile p{
+    color:#ed8eb2;
+    margin-top:5px;
+}
+
+/* =========================
+   MENU
+========================= */
+.menu{
+    margin-top:40px;
+}
+
+.menu a{
+    display:block;
+    text-decoration:none;
+    margin:15px 0;
+    padding:14px;
+    border-radius:12px;
+    transition:0.3s;
+    font-weight:600;
+}
+
+body.dark .menu a{
+    color:white;
+}
+
+body.light .menu a{
+    color:#111827;
+}
+
+.menu a:hover{
+    background:#ed8eb2;
+    color:white;
+    transform:translateX(8px);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main{
+    margin-left:260px;
+    padding:40px;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:50px;
+}
+
+.toggle-btn{
+    border:none;
+    padding:12px 22px;
+    border-radius:40px;
+    cursor:pointer;
+    background:#ed8eb2;
+    color:white;
+    font-weight:600;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.toggle-btn:hover{
+    transform:scale(1.05);
+}
+
+/* =========================
+   HERO
+========================= */
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero-content h1{
+    font-size:70px;
+    margin-bottom:20px;
+}
+
+.hero-content span{
+    color:#ed8eb2;
+}
+
+.typing{
+    font-size:28px;
+    margin-bottom:20px;
+    color:#ffffff;
+    height:40px;
+    font-weight:600;
+}
+
+.hero-content p{
+    max-width:700px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+/* LIGHT MODE FIX */
+body.light .typing{
+    color:#111827;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.buttons{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 30px;
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.4s;
+}
+
+.primary{
+    background:#ed8eb2;
+    color:white;
+}
+
+.primary:hover{
+    transform:translateY(-5px);
+}
+
+.secondary{
+    border:2px solid #ed8eb2;
+    color:white;
+}
+
+.secondary:hover{
+    background:#ed8eb2;
+    color:white;
+}
+
+body.light .secondary{
+    color:#111827;
+}
+
+/* =========================
+   SECTION
+========================= */
+.section{
+    padding:80px 0;
+}
+
+.section-title{
+    font-size:45px;
+    margin-bottom:40px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    padding:30px;
+    border-radius:20px;
+    transition:0.4s;
+    cursor:pointer;
+    backdrop-filter:blur(8px);
+}
+
+body.dark .card{
+    background:rgba(30,41,59,0.85);
+}
+
+body.light .card{
+    background:rgba(255,255,255,0.9);
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    margin-bottom:15px;
+    color:#ed8eb2;
+}
+
+/* =========================
+   SKILLS
+========================= */
+.skill{
+    margin-bottom:25px;
+}
+
+.skill-name{
+    margin-bottom:10px;
+    font-weight:600;
+}
+
+.skill-bar{
+    width:100%;
+    height:14px;
+    background:#cbd5e1;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.skill-fill{
+    height:100%;
+    width:0;
+    background:#c24072;
+    border-radius:20px;
+    transition:2s;
+}
+
+/* =========================
+   SIMPLE CONTACT
+========================= */
+.contact-box{
+    max-width:500px;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    backdrop-filter:blur(8px);
+}
+
+body.dark .contact-box{
+    background:rgba(30,41,59,0.85);
+}
+
+body.light .contact-box{
+    background:rgba(255,255,255,0.9);
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
+}
+
+.contact-box p{
+    margin:20px 0;
+    font-size:18px;
+}
+
+.contact-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 30px;
+    background:#ed8eb2;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.contact-btn:hover{
+    transform:translateY(-5px);
+}
+
+/* =========================
+   SCROLL ANIMATION
+========================= */
+.hidden{
+    opacity:0;
+    transform:translateY(50px);
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:900px){
+
+    .sidebar{
+        width:100%;
+        height:auto;
+        position:relative;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .menu{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:10px;
+    }
+
+    .menu a{
+        margin:0;
+    }
+
+    .hero-content h1{
+        font-size:45px;
+    }
+
+}
